@@ -210,7 +210,8 @@
     marcas: ["Marcas", "Sua base de contatos de empresa."],
     calendario: ["Calendário", "O que precisa ser gravado, editado e postado."],
     campanhas: ["Campanhas", "As campanhas fechadas com marcas."],
-    checklist: ["Checklist", "O que fazer para seu portfólio vender mais."]
+    checklist: ["Checklist", "O que fazer para seu portfólio vender mais."],
+    aprovacoes: ["Aprovações", "Roteiros que você mandou para as marcas, com comentários e aprovações."]
   };
 
   function configurarNavegacao() {
@@ -230,7 +231,7 @@
     });
     document.querySelectorAll(".aba-conteudo").forEach(function (secao) { secao.hidden = true; });
 
-    var mapaId = { portfolio: "abaPortfolio", marcas: "abaMarcas", calendario: "abaCalendario", campanhas: "abaCampanhas", checklist: "abaChecklist" };
+    var mapaId = { portfolio: "abaPortfolio", marcas: "abaMarcas", calendario: "abaCalendario", campanhas: "abaCampanhas", checklist: "abaChecklist", aprovacoes: "abaAprovacoes" };
     document.getElementById(mapaId[nomeAba]).hidden = false;
 
     document.getElementById("tituloAba").textContent = TITULOS_ABA[nomeAba][0];
@@ -241,6 +242,7 @@
     if (nomeAba === "calendario") renderizarCalendario();
     if (nomeAba === "campanhas") renderizarCampanhas();
     if (nomeAba === "checklist") renderizarChecklist();
+    if (nomeAba === "aprovacoes" && window.renderizarAprovacoes) window.renderizarAprovacoes();
   }
 
   /* ============================================================

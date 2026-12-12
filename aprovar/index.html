@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Aprovação de roteiro | Evelyn Leite</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/aprovar.css">
+</head>
+<body>
+<div class="ap-wrap">
+  <header class="ap-topo">
+    <span class="ap-assinatura">Evelyn Leite</span>
+    <div class="ap-lang" role="group" aria-label="Language">
+      <button data-l="pt" aria-pressed="true">PT</button>
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="es" aria-pressed="false">ES</button>
+      <button data-l="ko" aria-pressed="false">한국어</button>
+    </div>
+  </header>
+
+  <div id="apCarregando" class="ap-aviso"></div>
+  <div id="apErro" class="ap-aviso ap-erro" hidden></div>
+
+  <section id="apLogin" class="ap-cartao" hidden>
+    <h1 id="lgTitulo"></h1>
+    <p id="lgTexto" class="ap-suave"></p>
+    <form id="formLogin" class="ap-form">
+      <div class="ap-campo"><label for="lgEmail" id="lgLEmail"></label><input id="lgEmail" type="email" required maxlength="160" autocomplete="email"></div>
+      <div class="ap-campo"><label for="lgSenha" id="lgLSenha"></label><input id="lgSenha" type="password" required minlength="8" maxlength="72" autocomplete="current-password"></div>
+      <p id="lgMsg" class="ap-pequeno" hidden></p>
+      <button class="ap-btn ap-primario" type="submit" id="lgBtn"></button>
+      <button class="ap-btn" type="button" id="lgTroca"></button>
+    </form>
+  </section>
+
+  <section id="apEntrar" class="ap-cartao" hidden>
+    <h1 id="enTitulo"></h1>
+    <p id="enTexto" class="ap-suave"></p>
+    <form id="formEntrar" class="ap-form">
+      <div class="ap-campo"><label for="enNome" id="enLNome"></label><input id="enNome" required maxlength="120" autocomplete="name"></div>
+      <div class="ap-campo"><label for="enEmpresa" id="enLEmpresa"></label><input id="enEmpresa" maxlength="120" autocomplete="organization"></div>
+      <p id="enPriv" class="ap-pequeno"></p>
+      <button class="ap-btn ap-primario" type="submit" id="enBtn"></button>
+    </form>
+  </section>
+
+  <main id="apPagina" hidden>
+    <h1 id="pgTitulo"></h1>
+    <p id="pgSub" class="ap-suave"></p>
+    <div id="pgComo" class="ap-cartao ap-leve"></div>
+    <div id="pgMeta" class="ap-meta"></div>
+
+    <section class="ap-cartao">
+      <div class="ap-linha-titulo"><h2 id="rNome"></h2><span id="rBadge" class="ap-selo"></span></div>
+      <div id="rObs" class="ap-nota"></div>
+
+      <h3 id="hkTitulo"></h3>
+      <div id="hkLista" class="ap-ganchos"></div>
+
+      <h3 id="scTitulo"></h3>
+      <p id="scNota" class="ap-suave"></p>
+      <div id="scPartes"></div>
+
+      <div class="ap-acoes">
+        <button class="ap-btn" id="btnComentar"></button>
+        <button class="ap-btn ap-primario" id="btnAprovar"></button>
+      </div>
+
+      <div id="boxComentar" class="ap-caixa" hidden>
+        <textarea id="txComentar" rows="3" maxlength="2000"></textarea>
+        <button class="ap-btn ap-primario" id="btnEnviarComentario"></button>
+      </div>
+      <div id="boxAprovar" class="ap-caixa" hidden>
+        <p id="txAprovar"></p>
+        <button class="ap-btn ap-primario" id="btnConfirmarAprovacao"></button>
+      </div>
+      <div id="stAprovado" class="ap-aprovado" hidden></div>
+      <div id="stMsg" class="ap-aviso" hidden></div>
+      <div id="lista"></div>
+    </section>
+
+    <h2 id="refTitulo"></h2>
+    <div class="ap-refs">
+      <div><h3 id="brTitulo"></h3><ul id="brLista"></ul><p id="brPron" class="ap-suave"></p></div>
+      <div class="ap-sim"><h3 id="cumpreTitulo"></h3><ul id="cumpreLista"></ul></div>
+      <div class="ap-sim"><h3 id="podeTitulo"></h3><ul id="podeLista"></ul></div>
+      <div class="ap-nao"><h3 id="naoTitulo"></h3><ul id="naoLista"></ul></div>
+    </div>
+    <footer id="rodape" class="ap-pequeno"></footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/banco.js"></script>
+<script src="../js/aprovar.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Página que a marca abre para aprovar o roteiro. Mesma paleta do painel. */
+:root{--magenta:#ff27af;--rosa-claro:#fdeaf6;--creme:#f5f1ec;--texto:#201e24;--suave:#6d6a74;--borda:#e3e1e6;--ok:#2f9e63;--ok-claro:#e7f5ee;--erro:#e0483f;--erro-claro:#fbeae8;--raio:16px;--fonte:'Jost',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--fonte);font-size:15px;line-height:1.55;color:var(--texto);background:var(--creme)}
+.ap-wrap{max-width:820px;margin:0 auto;padding:18px 16px 70px}
+.ap-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ap-assinatura{font-family:'Parisienne',cursive;font-size:30px;color:var(--magenta)}
+.ap-lang{display:flex;gap:6px}
+.ap-lang button{border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.ap-lang button[aria-pressed=true]{background:var(--texto);color:#fff;border-color:var(--texto)}
+h1{font-size:28px;line-height:1.15;margin:14px 0 6px}
+h2{font-size:19px;margin:0}
+h3{font-size:16px;margin:20px 0 8px}
+.ap-suave{color:var(--suave);margin:0 0 12px}
+.ap-pequeno{color:var(--suave);font-size:12.5px}
+.ap-cartao{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin:14px 0}
+.ap-leve{background:var(--rosa-claro);border-color:#f6c8e4}
+.ap-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.ap-meta div{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:10px 12px}
+.ap-meta small{display:block;color:var(--suave);font-size:12px}
+.ap-linha-titulo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ap-selo{font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--rosa-claro)}
+.ap-selo.ok{background:var(--ok);color:#fff}
+.ap-nota{border-left:4px solid var(--magenta);background:var(--rosa-claro);padding:10px 12px;border-radius:0 10px 10px 0;margin:12px 0}
+.ap-ganchos{display:grid;gap:10px}
+.ap-gancho{display:block;border:2px solid var(--borda);border-radius:12px;padding:12px;cursor:pointer}
+.ap-gancho:has(input:checked){border-color:var(--magenta);background:var(--rosa-claro)}
+.ap-gancho input{accent-color:var(--magenta);margin-right:8px}
+.ap-parte{border:1px solid var(--borda);border-radius:12px;padding:12px;margin:10px 0}
+.ap-parte h4{margin:0 0 8px;font-size:13px;color:var(--magenta);text-transform:uppercase;letter-spacing:.06em}
+.ap-fala{font-size:17px;font-weight:600;margin:0 0 8px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.ap-fala:hover{background:var(--rosa-claro)}
+.ap-det{display:grid;grid-template-columns:86px 1fr;gap:6px;font-size:14px;margin:3px 0}
+.ap-det b{color:var(--suave);font-weight:500}
+.ap-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ap-btn{border:1.5px solid var(--texto);background:transparent;color:var(--texto);padding:11px 20px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.ap-primario{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.ap-btn:disabled{opacity:.5;cursor:default}
+.ap-caixa{margin-top:12px;padding:12px;border:1px dashed var(--borda);border-radius:12px;display:grid;gap:10px}
+textarea,input{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:10px;font:inherit;background:#fff;color:var(--texto)}
+.ap-form{display:grid;gap:12px;margin-top:10px}
+.ap-campo{display:grid;gap:4px}
+.ap-campo label{font-size:13px;color:var(--suave)}
+.ap-aviso{padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--borda);margin:12px 0}
+.ap-erro{background:var(--erro-claro);border-color:var(--erro);color:var(--erro)}
+.ap-aprovado{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-claro);border:1px solid var(--ok)}
+.ap-fio{border-left:3px solid var(--magenta);padding:4px 10px;margin:10px 0;font-size:14px}
+.ap-fio small{color:var(--suave)}
+.ap-fio .ap-resp{margin-left:16px;border-left-color:var(--borda)}
+.ap-criadora{font-size:11px;background:var(--rosa-claro);padding:1px 8px;border-radius:999px;margin-left:4px}
+.ap-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.ap-refs>div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px 14px}
+.ap-refs h3{margin-top:0}
+.ap-refs ul{margin:6px 0 0;padding-left:18px}
+.ap-sim h3{color:var(--ok)}.ap-nao h3{color:var(--erro)}
+#rodape{margin-top:26px}
