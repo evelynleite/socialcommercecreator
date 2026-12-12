@@ -237,8 +237,8 @@
     document.getElementById("tituloAba").textContent = TITULOS_ABA[nomeAba][0];
     document.getElementById("subtituloAba").textContent = TITULOS_ABA[nomeAba][1];
 
-    if (nomeAba === "portfolio") renderizarPortfolio();
-    if (nomeAba === "marcas") renderizarMarcas();
+    if (nomeAba === "portfolio") { renderizarPortfolio(); if (window.renderizarMetricas) window.renderizarMetricas(); }
+    if (nomeAba === "marcas") { renderizarMarcas(); if (window.avisos) window.avisos.marcarMarcasVistas(); }
     if (nomeAba === "calendario") renderizarCalendario();
     if (nomeAba === "campanhas") renderizarCampanhas();
     if (nomeAba === "checklist") renderizarChecklist();

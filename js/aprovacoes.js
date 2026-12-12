@@ -15,7 +15,9 @@
   function linkDe(token) { return new URL("../aprovar/?t=" + encodeURIComponent(token), window.location.href).href; }
   function corStatus(s) { return s === "Aprovado" ? "background:var(--sucesso-claro);color:var(--sucesso)" : s === "Com comentários" ? "background:var(--atencao-claro);color:var(--atencao)" : "background:var(--azul-claro);color:var(--azul)"; }
 
+  var novas = {};
   async function carregar() {
+    if (window.avisos) novas = await window.avisos.novasPorRoteiro();
     dados.erro = "";
     try {
       var a = await window.banco.from("roteiros_aprovacao").select("*").order("criado_em", { ascending: false });
@@ -36,7 +38,8 @@
     var linhas = dados.roteiros.map(function (r) {
       var pessoas = dados.aprovadores.filter(function (x) { return x.roteiro_id === r.id; }).length;
       var coment = dados.respostas.filter(function (x) { return x.roteiro_id === r.id && x.tipo === "comentario"; }).length;
-      return '<tr data-id="' + esc(r.id) + '"><td>' + esc(r.titulo) + "</td><td>" + esc(r.marca || "") + '</td><td><span class="pilula" style="' + corStatus(r.status) + '">' + esc(r.status) + "</span></td><td>" + esc(r.gancho_escolhido || "—") + "</td><td>" + esc(r.aprovado_por || "—") + "</td><td>" + pessoas + "</td><td>" + coment + '</td><td><button class="btn btn-outline btn-sm" data-copiar="' + esc(r.token) + '">Copiar link</button></td></tr>';
+      var nv = novas[r.id] ? '<span class="bolinha bolinha-inline">' + novas[r.id] + " nova" + (novas[r.id] > 1 ? "s" : "") + "</span>" : "";
+      return '<tr data-id="' + esc(r.id) + '"><td>' + esc(r.titulo) + nv + "</td><td>" + esc(r.marca || "") + '</td><td><span class="pilula" style="' + corStatus(r.status) + '">' + esc(r.status) + "</span></td><td>" + esc(r.gancho_escolhido || "—") + "</td><td>" + esc(r.aprovado_por || "—") + "</td><td>" + pessoas + "</td><td>" + coment + '</td><td><button class="btn btn-outline btn-sm" data-copiar="' + esc(r.token) + '">Copiar link</button></td></tr>';
     }).join("");
     raiz.innerHTML = '<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Roteiro</th><th>Marca</th><th>Status</th><th>Gancho</th><th>Aprovado por</th><th>Pessoas</th><th>Comentários</th><th></th></tr></thead><tbody>' +
       (linhas || '<tr><td colspan="8" style="text-align:center;color:var(--texto-suave);padding:24px;">Nenhum roteiro ainda.</td></tr>') + '</tbody></table></div><div id="detalheAprovacao"></div>';
@@ -53,6 +56,7 @@
 
   function detalhe() {
     var r = dados.roteiros.find(function (x) { return x.id === aberto; });
+    if (r && novas[r.id] && window.avisos) { delete novas[r.id]; window.avisos.marcarRoteiroLido(r.id); }
     var box = document.getElementById("detalheAprovacao");
     if (!r || !box) return;
     var pessoas = dados.aprovadores.filter(function (x) { return x.roteiro_id === r.id; });
