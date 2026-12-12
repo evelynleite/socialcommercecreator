@@ -8,6 +8,16 @@
   "use strict";
   if (!window.banco) return;
 
+  // Visitas da própria dona não contam. O painel marca este navegador sozinho;
+  // em outro aparelho, abra o site uma vez com ?eu=1 no final do endereço
+  // (para voltar a contar, use ?eu=0).
+  try {
+    var qq = new URLSearchParams(window.location.search);
+    if (qq.get("eu") === "1") localStorage.setItem("ugc_dona", "1");
+    if (qq.get("eu") === "0") localStorage.removeItem("ugc_dona");
+    if (localStorage.getItem("ugc_dona") === "1") return;
+  } catch (e) {}
+
   var sessao;
   try {
     sessao = sessionStorage.getItem("ugc_sessao");

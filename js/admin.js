@@ -173,6 +173,9 @@
     document.getElementById("appAdmin").hidden = false;
     document.getElementById("emailUsuaria").textContent = estado.usuarioEmail;
 
+    // Marca este navegador como "da dona": o site público não conta as suas visitas.
+    try { localStorage.setItem("ugc_dona", "1"); } catch (e) {}
+
     configurarMenu();
     configurarNavegacao();
 
