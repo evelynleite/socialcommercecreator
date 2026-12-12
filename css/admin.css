@@ -398,3 +398,24 @@ tr.linha-drop-alvo { box-shadow: inset 0 2px 0 var(--magenta); }
 .ficha-referencia .ficha-secao { margin-bottom: 14px; }
 .ficha-referencia .ficha-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); margin-bottom: 4px; }
 .ficha-referencia .ficha-texto { font-size: 13px; line-height: 1.55; }
+
+/* Bolinha de aviso (Aprovações, Marcas e dentro das tabelas) */
+.bolinha {
+  margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--magenta); color: #fff; font-size: 11px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+}
+.bolinha-inline { margin-left: 8px; vertical-align: middle; }
+
+/* Métricas do portfólio */
+.metricas-bloco { margin-top: 28px; }
+.metricas-bloco h2 { font-size: 1.05rem; margin-bottom: 4px; }
+.metricas-bloco .sub { color: var(--texto-suave); font-size: 12.5px; margin-bottom: 14px; }
+.metricas-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+.metricas-bloco .linha-bar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; margin: 6px 0; }
+.metricas-bloco .linha-bar .fundo { background: var(--creme); border-radius: 6px; height: 8px; overflow: hidden; }
+.metricas-bloco .linha-bar .fundo span { display: block; height: 100%; background: var(--magenta); border-radius: 6px; }
+.metricas-bloco .linha-bar .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.metricas-bloco select { padding: 6px 10px; border: 1px solid var(--borda); border-radius: 8px; font-size: 13px; background: #fff; }
+.jornada { font-size: 12px; color: var(--texto-suave); line-height: 1.7; }
+.jornada b { color: var(--texto); font-weight: 500; }
