@@ -1289,6 +1289,7 @@
      não carregarem, o site continua funcionando com os dados fixos abaixo. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/banco.js"></script>
+<script src="js/rastro.js"></script>
 
 <script>
 (function () {
@@ -1796,12 +1797,16 @@
       // na tela aparece do mesmo jeito.
       try {
         if (window.banco) {
-          window.banco.from("marcas").insert({
+          var envio = window.banco.from("marcas").insert({
             nome: document.getElementById("nome").value.trim(),
             email: document.getElementById("email").value.trim(),
             obs: document.getElementById("mensagem").value.trim(),
-            situacao: "Lead"
+            situacao: "Lead",
+            nova: true,
+            sessao: window.rastro ? window.rastro.sessao : null
           });
+          if (envio && envio.then) envio.then(function () {}, function () {});
+          if (window.rastro) window.rastro.evento("form_enviou", "contato", null);
         }
       } catch (erro) { /* não impede a confirmação pro visitante */ }
 
@@ -1816,19 +1821,7 @@
      Uma linha na tabela "visitas", sem pedir nada ao visitante
      e sem usar nenhum serviço de fora.
      ========================================================= */
-  (function registrarVisita() {
-    if (!window.banco) return;
-    var origem = "direto";
-    try {
-      if (document.referrer) origem = new URL(document.referrer).hostname || "direto";
-    } catch (erro) { origem = "direto"; }
-    try {
-      window.banco.from("visitas").insert({
-        pagina: window.location.pathname || "/",
-        origem: origem
-      });
-    } catch (erro) { /* silencioso: nunca atrapalha o visitante */ }
-  })();
+  /* A visita agora é registrada pelo js/rastro.js */
 
   /* =========================================================
      ANO NO RODAPE
@@ -1878,6 +1871,20 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      try {
+        if (window.banco) {
+          var envio = window.banco.from("marcas").insert({
+            nome: document.getElementById("capturaNome").value.trim(),
+            email: document.getElementById("capturaEmail").value.trim(),
+            obs: "Pediu o mídia kit pelo card do site.",
+            situacao: "Lead",
+            nova: true,
+            sessao: window.rastro ? window.rastro.sessao : null
+          });
+          if (envio && envio.then) envio.then(function () {}, function () {});
+          if (window.rastro) window.rastro.evento("captura_enviou", "mídia kit", null);
+        }
+      } catch (erro) { /* não impede a confirmação */ }
       form.style.display = "none";
       confirm.classList.add("mostrar");
       setTimeout(fechar, 1800);
