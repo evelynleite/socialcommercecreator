@@ -407,6 +407,50 @@
     .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   }
 
+
+  /* ===== PLAYER DE VÍDEO (abre ao clicar no card) ===== */
+  .trabalho-capa { position: relative; }
+  .trabalho-card.com-video { cursor: pointer; }
+  .trabalho-card.com-video:hover, .trabalho-card.com-video:focus-visible { transform: translateY(-4px); outline: none; }
+  .trabalho-capa .play-btn {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px; height: 54px;
+  }
+  .video-modal {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(20, 8, 16, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .video-modal[hidden] { display: none; }
+  .video-modal-caixa {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: 100%;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .video-modal video {
+    width: 100%;
+    max-height: calc(100vh - 110px);
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border-radius: 18px;
+    object-fit: contain;
+  }
+  .video-modal-titulo { color: #fff; font-size: 0.95rem; text-align: center; }
+  .video-modal-fechar {
+    position: absolute; top: -14px; right: -14px;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: none; background: #fff; color: var(--magenta);
+    font-size: 1.6rem; line-height: 1; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    z-index: 2;
+  }
+  @media (max-width: 600px) { .video-modal-fechar { top: -6px; right: 4px; } }
+  body.modal-aberto { overflow: hidden; }
+
   /* ===== REVEAL ON SCROLL ===== */
   .reveal {
     opacity: 0;
@@ -1291,6 +1335,14 @@
 <script src="js/banco.js"></script>
 <script src="js/rastro.js"></script>
 
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vídeo" hidden>
+  <div class="video-modal-caixa">
+    <button type="button" class="video-modal-fechar" id="videoFechar" aria-label="Fechar vídeo">&times;</button>
+    <video id="videoPlayer" controls playsinline preload="none"></video>
+    <p class="video-modal-titulo" id="videoTitulo"></p>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -1320,53 +1372,54 @@
   // videoUrl: hoje abre o seu perfil do TikTok. Se quiser, troque pelo link de cada vídeo.
   var TIKTOK = "https://www.tiktok.com/@evelynleiteee";
   var featuredContent = [
-    { videoUrl: TIKTOK, numero: "234,3K", rotulo: "views", titulo: "Bulluniformes Personalizados", contexto: "", foto: "fotos/tiktokshop-bulluniformes.jpg" },
-    { videoUrl: TIKTOK, numero: "132,9K", rotulo: "views", titulo: "Nozne Store", contexto: "", foto: "fotos/tiktokshop-nozne.jpg" },
-    { videoUrl: TIKTOK, numero: "71,5K", rotulo: "views", titulo: "Tendência Brasil", contexto: "", foto: "fotos/tiktokshop-tendencia.jpg" },
-    { videoUrl: TIKTOK, numero: "55,9K", rotulo: "views", titulo: "Jiditech", contexto: "", foto: "fotos/tiktokshop-jiditech.jpg" },
-    { videoUrl: TIKTOK, numero: "+14K", rotulo: "em vendas", titulo: "Mais Fácil BR", contexto: "", foto: "fotos/tiktokshop-maisfacil.jpg" }
+    { videoUrl: TIKTOK, numero: "234,3K", rotulo: "views", titulo: "Bulluniformes Personalizados", contexto: "", foto: "fotos/tiktokshop-bulluniformes.jpg", video: "fotos/video-01.mp4" },
+    { videoUrl: TIKTOK, numero: "132,9K", rotulo: "views", titulo: "Nozne Store", contexto: "", foto: "fotos/tiktokshop-nozne.jpg", video: "fotos/video-02.mp4" },
+    { videoUrl: TIKTOK, numero: "71,5K", rotulo: "views", titulo: "Tendência Brasil", contexto: "", foto: "fotos/tiktokshop-tendencia.jpg", video: "fotos/video-03.mp4" },
+    { videoUrl: TIKTOK, numero: "55,9K", rotulo: "views", titulo: "Jiditech", contexto: "", foto: "fotos/tiktokshop-jiditech.jpg", video: "fotos/video-04.mp4" },
+    { videoUrl: TIKTOK, numero: "+14K", rotulo: "em vendas", titulo: "Mais Fácil BR", contexto: "", foto: "fotos/tiktokshop-maisfacil.jpg", video: "fotos/video-05.mp4" }
   ];
 
   // Trabalhos por nicho (filtro sem recarregar a página)
   // Conteúdos retirados do portfólio atual, organizados pelos mesmos nichos que você já usa
   var works = [
-    { niche: "saude", titulo: "Storytelling com Suplemento", desc: "Um relato pessoal conectando a rotina de autocuidado ao produto.", foto: "fotos/saude-1.jpg" },
-    { niche: "saude", titulo: "Creatina em Goma na Rotina", desc: "Como a creatina em goma entra de forma prática no dia a dia.", foto: "fotos/saude-2.jpg" },
-    { niche: "saude", titulo: "Composto Vitamínico e Autocuidado", desc: "Uso do composto vitamínico dentro de uma rotina de autocuidado.", foto: "fotos/saude-3.jpg" },
-    { niche: "saude", titulo: "Depoimento sobre Pré-Treino", desc: "Relato sincero da experiência usando o pré-treino.", foto: "fotos/saude-4.jpg" },
+    // Vídeo 6 (Storytelling de autocuidado Suplemento): ainda sem arquivo. Quando chegar, apague as duas barras e adicione video: "fotos/video-06.mp4"
+    //     { niche: "saude", titulo: "Storytelling de autocuidado Suplemento", desc: "Um relato pessoal conectando a rotina de autocuidado ao produto.", foto: "fotos/saude-1.jpg" },
+    { niche: "saude", titulo: "Rotina Prática com Creatina em Goma", desc: "Como a creatina em goma entra de forma prática no dia a dia.", foto: "fotos/capa-07.jpg", video: "fotos/video-07.mp4" },
+    { niche: "saude", titulo: "Autocuidado com composto Vitamínico", desc: "Uso do composto vitamínico dentro de uma rotina de autocuidado.", foto: "fotos/capa-08.jpg", video: "fotos/video-08.mp4" },
+    { niche: "saude", titulo: "Depoimento com uso de Pré-Treino", desc: "Relato sincero da experiência usando o pré-treino.", foto: "fotos/capa-09.jpg", video: "fotos/video-09.mp4" },
 
-    { niche: "moda", titulo: "Experiência com Camiseta", desc: "Relato de experiência real vestindo a camiseta no dia a dia.", foto: "fotos/moda-1.jpg" },
-    { niche: "moda", titulo: "Short Saia de Várias Formas", desc: "Diferentes formas de usar a mesma peça em looks distintos.", foto: "fotos/moda-2.jpg" },
-    { niche: "moda", titulo: "Rotina com Pijama", desc: "Pijama inserido em uma rotina noturna contada em vídeo.", foto: "fotos/moda-3.jpg" },
-    { niche: "moda", titulo: "Review Relógio Saint Germain", desc: "Análise sincera do relógio, do design ao uso no dia a dia.", foto: "fotos/moda-4.jpg" },
+    { niche: "moda", titulo: "Experiência do Cliente Camiseta", desc: "Relato de experiência real vestindo a camiseta no dia a dia.", foto: "fotos/capa-10.jpg", video: "fotos/video-10.mp4" },
+    { niche: "moda", titulo: "Várias formas de Uso Short Saia", desc: "Diferentes formas de usar a mesma peça em looks distintos.", foto: "fotos/capa-11.jpg", video: "fotos/video-11.mp4" },
+    { niche: "moda", titulo: "Review Relógio Saint Germain", desc: "Análise sincera do relógio, do design ao uso no dia a dia.", foto: "fotos/capa-12.jpg", video: "fotos/video-12.mp4" },
+    { niche: "moda", titulo: "Storytelling com Rotina Pijama", desc: "Pijama inserido em uma rotina noturna contada em vídeo.", foto: "fotos/capa-13.jpg", video: "fotos/video-13.mp4" },
 
-    { niche: "promocoes", titulo: "Achadinhos para Casa", desc: "Divulgação de um perfil de achadinhos voltado para casa.", foto: "fotos/promocoes-1.jpg" },
-    { niche: "promocoes", titulo: "Achadinhos KBeauty", desc: "Divulgação de um perfil especializado em achadinhos de KBeauty.", foto: "fotos/promocoes-2.jpg" },
-    { niche: "promocoes", titulo: "Achadinhos de Artesanato", desc: "Perfil de achadinhos voltado para quem ama artesanato.", foto: "fotos/promocoes-3.jpg" },
-    { niche: "promocoes", titulo: "Achadinhos de Moda", desc: "Divulgação de um perfil de achadinhos focado em moda.", foto: "fotos/promocoes-4.jpg" },
+    { niche: "promocoes", titulo: "Divulgação Perfil de Achadinhos Casa", desc: "Divulgação de um perfil de achadinhos voltado para casa.", foto: "fotos/capa-14.jpg", video: "fotos/video-14.mp4" },
+    { niche: "promocoes", titulo: "Perfil de Achadinhos KBeauty", desc: "Divulgação de um perfil especializado em achadinhos de KBeauty.", foto: "fotos/capa-15.jpg", video: "fotos/video-15.mp4" },
+    { niche: "promocoes", titulo: "Perfil de Achadinhos Artesanato", desc: "Perfil de achadinhos voltado para quem ama artesanato.", foto: "fotos/capa-16.jpg", video: "fotos/video-16.mp4" },
+    { niche: "promocoes", titulo: "Perfil de Achadinhos Moda", desc: "Divulgação de um perfil de achadinhos focado em moda.", foto: "fotos/capa-17.jpg", video: "fotos/video-17.mp4" },
 
-    { niche: "beleza", titulo: "Transformação com Coloração", desc: "Depoimento mostrando a transformação depois da coloração.", foto: "fotos/beleza-1.jpg" },
-    { niche: "beleza", titulo: "Tratamento para Cabelos Marsala", desc: "Aplicação do tratamento e o resultado no cabelo tom marsala.", foto: "fotos/beleza-2.jpg" },
-    { niche: "beleza", titulo: "Sérum Yoomi", desc: "Apresentação do sérum e da sensação de uso na pele.", foto: "fotos/beleza-3.jpg" },
+    { niche: "beleza", titulo: "Depoimento de Transformação com coloração", desc: "Depoimento mostrando a transformação depois da coloração.", foto: "fotos/capa-18.jpg", video: "fotos/video-18.mp4" },
+    { niche: "beleza", titulo: "Tratamento para Cabelos Marsala", desc: "Aplicação do tratamento e o resultado no cabelo tom marsala.", foto: "fotos/capa-19.jpg", video: "fotos/video-19.mp4" },
+    { niche: "beleza", titulo: "Sérum Yoomi", desc: "Apresentação do sérum e da sensação de uso na pele.", foto: "fotos/capa-20.jpg", video: "fotos/video-20.mp4" },
 
-    { niche: "tech", titulo: "Unboxing Detalhado de Câmera", desc: "Abertura completa da câmera, item por item da caixa.", foto: "fotos/tech-1.jpg" },
-    { niche: "tech", titulo: "Fone: Problema Vs Solução", desc: "Um problema comum resolvido com o fone em uma cena só.", foto: "fotos/tech-2.jpg" },
-    { niche: "tech", titulo: "Iluminação: Problema Vs Solução", desc: "Comparação mostrando o problema de luz e a solução com o produto.", foto: "fotos/tech-3.jpg" },
-    { niche: "tech", titulo: "Liquidificador Portátil em Uso", desc: "Rotina real usando o liquidificador portátil no dia a dia.", foto: "fotos/tech-4.jpg" },
+    { niche: "tech", titulo: "Unboxing detalhado Camera", desc: "Abertura completa da câmera, item por item da caixa.", foto: "fotos/capa-21.jpg", video: "fotos/video-21.mp4" },
+    { niche: "tech", titulo: "Apresentação Problema Vs Solução Fone", desc: "Um problema comum resolvido com o fone em uma cena só.", foto: "fotos/capa-22.jpg", video: "fotos/video-22.mp4" },
+    { niche: "tech", titulo: "Problema Vs Solução Iluminação", desc: "Comparação mostrando o problema de luz e a solução com o produto.", foto: "fotos/capa-23.jpg", video: "fotos/video-23.mp4" },
+    { niche: "tech", titulo: "Rotina e demonstração Liquidificador Portátil", desc: "Rotina real usando o liquidificador portátil no dia a dia.", foto: "fotos/capa-24.jpg", video: "fotos/video-24.mp4" },
 
-    { niche: "tiktokshop", titulo: "Estilo Pov Camiseta", desc: "Vídeo em formato POV mostrando a camiseta no dia a dia.", foto: "fotos/tiktokshop-1.jpg" },
-    { niche: "tiktokshop", titulo: "Unboxing Hidratante", desc: "Abertura do hidratante com a primeira reação ao produto.", foto: "fotos/tiktokshop-2.jpg" },
-    { niche: "tiktokshop", titulo: "Trend Camiseta", desc: "Camiseta aplicada em um formato de trend que viraliza no TikTok.", foto: "fotos/tiktokshop-3.jpg" },
-    { niche: "tiktokshop", titulo: "Creme de Tratamento: Aplicação e Resultado", desc: "Aplicação do creme registrada lado a lado com o resultado.", foto: "fotos/tiktokshop-4.jpg" },
-    { niche: "tiktokshop", titulo: "Ventilador de Mão: Demonstração", desc: "Apresentação das funções do ventilador portátil em uso real.", foto: "fotos/tiktokshop-5.jpg" },
-    { niche: "tiktokshop", titulo: "Modelador de Cachos: Antes e Depois", desc: "Cabelo antes e depois do uso do modelador, em vídeo único.", foto: "fotos/tiktokshop-6.jpg" },
+    { niche: "tiktokshop", titulo: "Unboxing Álbum de Adesivos", desc: "Abertura do álbum mostrando o material e o acabamento das folhas.", foto: "fotos/capa-02.jpg", video: "fotos/video-02.mp4" },
+    { niche: "tiktokshop", titulo: "Produzindo Chaveiro Pérolas", desc: "Montagem de um chaveiro de pérolas, do material à peça finalizada.", foto: "fotos/capa-26.jpg", video: "fotos/video-26.mp4" },
+    { niche: "tiktokshop", titulo: "Estilo Pov Camiseta", desc: "Vídeo em formato POV mostrando a camiseta no dia a dia.", foto: "fotos/capa-01.jpg", video: "fotos/video-01.mp4" },
+    { niche: "tiktokshop", titulo: "Trend Camiseta", desc: "Camiseta aplicada em um formato de trend que viraliza no TikTok.", foto: "fotos/capa-28.jpg", video: "fotos/video-28.mp4" },
+    { niche: "tiktokshop", titulo: "Unboxing revelação Hidratante", desc: "Abertura do hidratante com a primeira reação ao produto.", foto: "fotos/capa-29.jpg", video: "fotos/video-29.mp4" },
+    { niche: "tiktokshop", titulo: "Aplicação X Resultado Creme de Tratamento", desc: "Aplicação do creme registrada lado a lado com o resultado.", foto: "fotos/capa-30.jpg", video: "fotos/video-30.mp4" },
+    { niche: "tiktokshop", titulo: "Demonstração Novidade Ventilador de Mão", desc: "Apresentação das funções do ventilador portátil em uso real.", foto: "fotos/capa-31.jpg", video: "fotos/video-31.mp4" },
+    { niche: "tiktokshop", titulo: "Antes e Depois Modelador de Cachos", desc: "Cabelo antes e depois do uso do modelador, em vídeo único.", foto: "fotos/capa-32.jpg", video: "fotos/video-32.mp4" },
 
-    { niche: "papelaria", titulo: "Unboxing Máquina de Bottons", desc: "Abertura da máquina mostrando cada peça e o que vem no kit.", foto: "fotos/papelaria-1.jpg" },
-    { niche: "papelaria", titulo: "Unboxing Encadernadora", desc: "Primeira olhada na encadernadora, testando as funções na prática.", foto: "fotos/papelaria-2.jpg" },
-    { niche: "papelaria", titulo: "Produção de Bottons na Prática", desc: "Passo a passo de como os bottons são feitos, do zero até o produto pronto.", foto: "fotos/papelaria-3.jpg" },
-    { niche: "papelaria", titulo: "Chaveiros com Plastificadora", desc: "Demonstração da plastificadora sendo usada para criar chaveiros.", foto: "fotos/papelaria-4.jpg" },
-    { niche: "papelaria", titulo: "Unboxing Álbum de Adesivos", desc: "Abertura do álbum mostrando o material e o acabamento das folhas.", foto: "fotos/papelaria-5.jpg" },
-    { niche: "papelaria", titulo: "Chaveiro de Pérolas", desc: "Montagem de um chaveiro de pérolas, do material à peça finalizada.", foto: "fotos/papelaria-6.jpg" }
+    { niche: "papelaria", titulo: "Unboxing Máquina de Bottons", desc: "Abertura da máquina mostrando cada peça e o que vem no kit.", foto: "fotos/capa-33.jpg", video: "fotos/video-33.mp4" },
+    { niche: "papelaria", titulo: "Unboxing Encadernadora", desc: "Primeira olhada na encadernadora, testando as funções na prática.", foto: "fotos/capa-34.jpg", video: "fotos/video-34.mp4" },
+    { niche: "papelaria", titulo: "Mostrando na Prática Produção de Bottons", desc: "Passo a passo de como os bottons são feitos, do zero até o produto pronto.", foto: "fotos/capa-35.jpg", video: "fotos/video-35.mp4" },
+    { niche: "papelaria", titulo: "Produzindo chaveiros com Plastificadora", desc: "Demonstração da plastificadora sendo usada para criar chaveiros.", foto: "fotos/capa-36.jpg", video: "fotos/video-36.mp4" }
   ];
   // Nomes bonitos para os nichos que eu já conheço. Um nicho novo criado
   // no admin que não estiver aqui ganha um nome automático (ex: "moda-praia"
@@ -1463,6 +1516,29 @@
     });
   })();
 
+  // Player de vídeo (janela que abre ao clicar no card)
+  var videoModal = document.getElementById("videoModal");
+  var videoPlayer = document.getElementById("videoPlayer");
+  function abrirVideo(src, titulo) {
+    videoPlayer.src = src;
+    document.getElementById("videoTitulo").textContent = titulo || "";
+    videoModal.hidden = false;
+    document.body.classList.add("modal-aberto");
+    var p = videoPlayer.play();
+    if (p && p.catch) p.catch(function () {});
+    document.getElementById("videoFechar").focus();
+  }
+  function fecharVideo() {
+    videoPlayer.pause();
+    videoPlayer.removeAttribute("src");
+    videoPlayer.load();
+    videoModal.hidden = true;
+    document.body.classList.remove("modal-aberto");
+  }
+  document.getElementById("videoFechar").addEventListener("click", fecharVideo);
+  videoModal.addEventListener("click", function (ev) { if (ev.target === videoModal) fecharVideo(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !videoModal.hidden) fecharVideo(); });
+
   // Destaques
   // Se um vídeo não tiver foto de capa (pode acontecer com vídeos
   // cadastrados no admin), mostra um fundo colorido no lugar, sem quebrar.
@@ -1480,7 +1556,13 @@
       card.href = item.videoUrl;
       card.target = "_blank";
       card.rel = "noopener noreferrer";
-      card.setAttribute("aria-label", item.titulo + ", abre o vídeo em nova aba");
+      card.setAttribute("aria-label", item.titulo + (item.video ? ", assistir ao vídeo" : ", abre o vídeo em nova aba"));
+      if (item.video) {
+        card.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          abrirVideo(item.video, item.titulo);
+        });
+      }
 
       var cover = el("div", "feature-cover");
       cover.innerHTML =
@@ -1554,6 +1636,22 @@
       card.dataset.niche = w.niche;
       var capa = el("div", "trabalho-capa");
       capa.innerHTML = marcarCapa(w.foto, w.titulo);
+      var temLink = w.videoUrl && w.videoUrl !== "#";
+      if (w.video || temLink) {
+        capa.insertAdjacentHTML("beforeend", '<span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>');
+        card.classList.add("com-video");
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "Assistir: " + w.titulo);
+        var abrir = function () {
+          if (w.video) abrirVideo(w.video, w.titulo);
+          else window.open(w.videoUrl, "_blank", "noopener");
+        };
+        card.addEventListener("click", abrir);
+        card.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abrir(); }
+        });
+      }
       card.appendChild(capa);
 
       var body = el("div", "trabalho-body");
@@ -1585,8 +1683,14 @@
     try {
       if (!window.banco) return null;
       var resultado = await window.banco.from("videos").select("*").eq("visivel", true).order("ordem", { ascending: true });
-      if (resultado.error || !resultado.data || resultado.data.length === 0) return null;
-      return resultado.data;
+      if (resultado.error || !resultado.data) return null;
+      // Ignora o vídeo de exemplo que vem junto com o banco ("[EXEMPLO] ..."),
+      // para ele não esconder os trabalhos reais da lista fixa.
+      var reais = resultado.data.filter(function (l) {
+        return !/^\s*\[EXEMPLO\]/i.test(l.titulo || "");
+      });
+      if (reais.length === 0) return null;
+      return reais;
     } catch (erro) {
       return null;
     }
@@ -1895,5 +1999,6 @@
 
 })();
 </script>
+
 </body>
 </html>
