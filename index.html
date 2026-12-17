@@ -426,10 +426,11 @@
 
   @media (max-width: 900px) {
     .hero-banner { aspect-ratio: auto; height: 62vh; max-height: 560px; }
-    .hero-recorte { top: auto; bottom: 0; left: 50%; height: 84%; }
-    .hero-nome-tras { top: 3%; left: 50%; transform: translateX(-50%); }
-    .hero-nome-frente { top: auto; bottom: 12%; }
-    .hero-cereja { top: 2%; left: auto; right: 5%; width: 34vw; max-width: 260px; }
+    /* Capa no celular no mesmo arranjo do computador: nome grande, "Evelyn" atrás do cabelo com a cereja */
+    .hero-recorte { top: auto; bottom: 0; left: 50%; height: 78%; }
+    .hero-nome-tras { top: 9%; left: 50%; transform: translateX(-50%); font-size: clamp(4.5rem, 31vw, 10rem); }
+    .hero-nome-frente { top: auto; bottom: 7%; right: 4%; font-size: clamp(5rem, 31vw, 10rem); }
+    .hero-cereja { top: 1%; left: auto; right: 9%; width: 33vw; max-width: 210px; }
     .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   }
 
@@ -1423,7 +1424,7 @@
 
   // Marcas da faixa da capa (marcas reais retiradas do portfólio atual)
   var brands = [
-    "Meccolour", "No1ne", "Grudado", "Army in Luv", "Lavitan", "Black",
+    "Mecolour", "No1ne", "Grudado", "Army in Luv", "Lavitan", "Black",
     "Pool", "Saint Germain", "Bulluniformes Personalizados", "Jiditech", "Nozne Store", "Tendência Brasil", "Mais Fácil BR"
   ];
 
@@ -1530,7 +1531,7 @@
   // Resultados de campanha (3)
   var campaignResults = [
     { marca: "Lavitan", resultado: "00%", desc: "Aumento em engajamento após a publicação do conteúdo.", cor: "var(--magenta)" },
-    { marca: "Meccolour", resultado: "00%", desc: "Aumento em conversão nos anúncios usando o vídeo UGC.", cor: "var(--rosa)" },
+    { marca: "Mecolour", resultado: "00%", desc: "Aumento em conversão nos anúncios usando o vídeo UGC.", cor: "var(--rosa)" },
     { marca: "Saint Germain", resultado: "00%", desc: "Redução no custo por resultado ao trocar a criativo do anúncio.", cor: "var(--rosa)" }
   ];
 
