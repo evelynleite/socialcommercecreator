@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470" width="440" height="470">
+  <defs>
+    <pattern id="pontos" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="4.5" cy="4.5" r="3.5" fill="#8c0d24"/>
+    </pattern>
+    <pattern id="brilho" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="4.5" cy="4.5" r="2.7" fill="#f3b6bd"/>
+    </pattern>
+  </defs>
+
+  <!-- cabinhos -->
+  <g fill="none" stroke="#7a0a1c" stroke-width="7" stroke-linecap="round">
+    <path d="M222 112 C 196 170 158 215 140 292"/>
+    <path d="M228 112 C 252 168 286 205 292 268"/>
+  </g>
+
+  <!-- laço pontilhado -->
+  <g fill="url(#pontos)" stroke="#8c0d24" stroke-width="3" stroke-linejoin="round" stroke-dasharray="1 7" stroke-linecap="round">
+    <path d="M214 92 C 168 28 82 6 54 42 C 30 76 62 126 108 132 C 148 136 188 118 214 104 Z
+             M188 90 C 156 56 104 38 86 58 C 70 80 92 104 122 106 C 148 107 172 100 188 90 Z" fill-rule="evenodd"/>
+    <path d="M234 92 C 276 30 356 4 388 38 C 414 70 386 122 340 130 C 300 136 260 118 234 104 Z
+             M260 90 C 290 56 340 36 360 56 C 376 76 356 102 326 106 C 300 108 276 100 260 90 Z" fill-rule="evenodd"/>
+    <path d="M212 108 C 170 134 128 164 92 214 L 110 210 L 116 232 C 146 182 188 144 224 118 Z"/>
+    <path d="M236 108 C 290 142 330 196 366 290 L 376 266 L 402 276 C 372 188 320 126 244 92 Z"/>
+    <rect x="204" y="80" width="40" height="36" rx="14"/>
+  </g>
+
+  <!-- cerejas -->
+  <g fill="#7a0309">
+    <path d="M140 298 C 104 268 46 286 44 346 C 42 408 92 452 140 448 C 196 444 228 398 224 346 C 220 290 176 272 140 298 Z"/>
+    <path d="M294 272 C 262 244 208 262 204 316 C 200 372 244 416 292 414 C 346 412 384 370 382 320 C 380 266 330 246 294 272 Z"/>
+  </g>
+  <path d="M230 312 C 236 346 232 384 214 412 C 196 392 190 372 192 356 C 214 350 228 336 230 312 Z" fill="#5d0106"/>
+  <g fill="url(#brilho)">
+    <path d="M70 330 C 78 306 100 296 118 300 L 116 338 C 100 340 84 348 72 362 Z"/>
+    <path d="M232 296 C 244 280 260 274 278 278 L 272 312 C 256 312 242 320 234 332 Z"/>
+  </g>
+</svg>
