@@ -682,6 +682,11 @@
     background: var(--texto); color: #fff; font-size: 0.72rem; letter-spacing: 0.08em;
     text-transform: uppercase; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
   }
+  .pacote-selo::after {
+    content: ""; position: absolute; right: -48px; top: -24px; width: 60px; height: 64px;
+    background: url("fotos/cereja-laco.svg") center / contain no-repeat;
+    transform: rotate(12deg); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);
+  }
   .pacote-nome { font-family: var(--fonte-mao); font-size: 2.2rem; color: var(--magenta); }
   .pacote-destaque .pacote-nome { color: #fff; }
   .pacote-itens { list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.92rem; line-height: 1.9; }
@@ -1509,8 +1514,8 @@
   ];
   var pacotes = [
     { nome: "UGC 1", itens: ["1 vídeo", "Teste A/B", "Roteiro", "Gravação", "Edição", "3 meses de ads"], preco: "R$ 427", economia: "", destaque: false },
-    { nome: "UGC 2", itens: ["3 vídeos", "Roteiro", "Gravação", "Edição", "6 meses de ads"], preco: "R$ 750", economia: "Economize R$ 498", destaque: true },
-    { nome: "UGC 3", itens: ["4 vídeos", "3 fotos", "Roteiro", "Gravação", "Edição", "6 meses de ads"], preco: "R$ 1.440", economia: "Economize R$ 1.257", destaque: false }
+    { nome: "UGC 2", itens: ["3 vídeos", "Roteiro", "Gravação", "Edição", "6 meses de ads"], preco: "R$ 750", economia: "Economize R$ 350", destaque: true },
+    { nome: "UGC 3", itens: ["4 vídeos", "3 fotos", "Roteiro", "Gravação", "Edição", "6 meses de ads"], preco: "R$ 1.290", economia: "Economize R$ 170", destaque: false }
   ];
 
   // Métricas com contador animado (seção Números e depoimentos)
