@@ -7,7 +7,7 @@
 <meta name="description" content="Portfólio de UGC de Evelyn Leite. Conteúdo autêntico para marcas de beleza, moda, saúde e bem-estar, tech, tiktok shop e papelaria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,600&family=Parisienne&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,600&family=Parisienne&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Paleta oficial da Evelyn. Cores usadas de forma estratégica:
@@ -298,8 +298,36 @@
     letter-spacing: -0.03em;
     white-space: nowrap;
   }
-  .hero-nome-tras { top: 9%; left: 4%; z-index: 1; }
-  .hero-nome-frente { top: 33%; right: 4%; z-index: 3; }
+  /* "Vamos criar juntos?" com o lettering da capa e a cerejinha sobreposta em "juntos", como na capa */
+  .sobre-texto p.chamada-juntos { font-family: var(--fonte-titulo); font-style: normal; font-weight: 500; font-size: 2rem; line-height: 1.2; padding-top: 56px; }
+  .chamada-juntos .juntos { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 1.7em; position: relative; isolation: isolate; display: inline-block; white-space: nowrap; text-shadow: 0.045em 0.04em 0 #fff, -0.025em -0.025em 0 #fff, 0.025em -0.025em 0 #fff, -0.025em 0.025em 0 #fff; }
+  .chamada-juntos .juntos img { position: absolute; z-index: -1; bottom: 40%; left: 58%; transform: translateX(-50%) rotate(10deg); width: 100px; height: auto; }
+
+  /* Mesmas cores do nome na capa */
+  .sobre-texto p.chamada-juntos { font-size: clamp(1.7rem, 8vw, 2.6rem); color: #fde8b2; text-shadow: 0.05em 0.045em 0 #9b1238, -0.012em -0.012em 0 #9b1238, 0.012em -0.012em 0 #9b1238, -0.012em 0.012em 0 #9b1238; }
+  .sobre-texto p.chamada-juntos .juntos { color: #dce8fb; -webkit-text-stroke: 0.01em #dce8fb; text-shadow: 0.045em 0.04em 0 #9b1238, -0.015em -0.015em 0 #9b1238, 0.015em -0.015em 0 #9b1238, -0.015em 0.015em 0 #9b1238; }
+
+  /* Cereja com laço atrás do nome */
+  .hero-cereja { position: absolute; top: 6%; left: 17%; width: clamp(150px, 22vw, 420px); height: auto; z-index: 0; transform: rotate(6deg); }
+  /* Lettering do nome: serifada amarelo manteiga + manuscrita azul clarinho, com sombra vinho */
+  .hero-nome-tras {
+    top: 9%; left: 4%; z-index: 1;
+    font-weight: 500;
+    color: #fde8b2;
+    text-shadow: 0.04em 0.035em 0 #9b1238;
+    letter-spacing: -0.02em;
+    scale: 1 1.15;
+  }
+  .hero-nome-frente {
+    top: 36%; right: 4%; z-index: 3;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: #dce8fb;
+    -webkit-text-stroke: 0.01em #dce8fb;
+    text-shadow: 0.025em 0.025em 0 #9b1238;
+    letter-spacing: 0;
+    font-size: clamp(5rem, 17vw, 22rem);
+  }
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -404,6 +432,7 @@
     .hero-recorte { top: auto; bottom: 0; left: 50%; height: 84%; }
     .hero-nome-tras { top: 3%; left: 50%; transform: translateX(-50%); }
     .hero-nome-frente { top: auto; bottom: 12%; }
+    .hero-cereja { top: 2%; left: auto; right: 5%; width: 34vw; max-width: 260px; }
     .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   }
 
@@ -472,9 +501,9 @@
   }
   .sobre-grid {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 60px;
-    align-items: center;
+    align-items: start;
   }
   .sobre-photo {
     width: 100%;
@@ -521,7 +550,7 @@
 
   @media (max-width: 860px) {
     .sobre-grid { grid-template-columns: 1fr; }
-    .sobre-photo { max-width: 320px; margin: 0 auto; }
+    .sobre-photo { max-width: 560px; margin: 0 auto; }
   }
 
   /* ===== DESTAQUES ===== */
@@ -1085,6 +1114,7 @@
     <!-- Capa em tela cheia, como no Canva: "Evelyn" atrás da foto e "Leite" na frente.
          Para trocar a foto, substitua fotos/hero-capa.png (foto recortada, fundo transparente). -->
     <div class="hero-banner">
+      <img class="hero-cereja" src="fotos/cereja-laco.svg" alt="">
       <span class="hero-nome-tras" aria-hidden="true">Evelyn</span>
       <img class="hero-recorte" src="fotos/hero-capa.png" alt="Evelyn Leite, UGC creator">
       <span class="hero-nome-frente" aria-hidden="true">Leite</span>
@@ -1109,17 +1139,21 @@
   <!-- ===================== 2. SOBRE MIM ===================== -->
   <section id="sobre" class="sobre">
     <div class="container sobre-grid">
-      <!-- Foto real da Evelyn. Para trocar, substitua o arquivo fotos/sobre.jpg mantendo o mesmo nome -->
-      <img class="sobre-photo reveal" src="fotos/sobre.jpg" alt="Evelyn Leite sorrindo">
+      <!-- Foto real da Evelyn. Para trocar, substitua o arquivo fotos/sobre-colagem.webp mantendo o mesmo nome -->
+      <img class="sobre-photo reveal" src="fotos/sobre-colagem.webp" alt="Evelyn Leite em um evento de beleza, em colagem com equipamentos de gravação">
       <div class="sobre-texto reveal">
         <span class="eyebrow">Sobre mim</span>
-        <h2 class="section-title">Prazer, eu sou a Evelyn</h2>
-        <p>Aos 39 anos, depois de quase um ano com sintomas sem explicação, ganhei quase 20 quilos, abandonei os treinos e cheguei a perder o sentido de viver. O diagnóstico de menopausa precoce e, depois, de lipedema me mostrou que não era drama: havia uma causa biológica por trás de tudo.</p>
-        <p>Hoje, aos 42, já eliminei 12 quilos, voltei a treinar, recuperei minha autoestima e me sinto mais funcional do que em muito tempo, graças à reposição hormonal e ao acompanhamento de uma ginecologista integrativa.</p>
-        <p>Crio conteúdo autêntico sobre saúde, autocuidado e estilo de vida para mulheres 30+ e 40+, com uma identidade que me diferencia: sou apaixonada por K-pop, K-dramas e artesanato. É isso que levo para as marcas: a conexão real com mulheres que buscam saúde e inspiração, sem abrir mão das suas paixões e da sua identidade.</p>
-        <p class="sobre-frases">"Nem parece que você tem 42 anos." "Você tá ótima." "Você me inspira." são frases que ouço com frequência de quem acompanha minha jornada.</p>
+        <h2 class="section-title">Oi, eu sou a Evelyn, mas pode me chamar de Eve.</h2>
+        <p>Tenho 42 anos, sou de Sertãozinho (SP) e, antes de vender pela câmera, passei cerca de 25 anos no varejo.</p>
+        <p>Comecei como empacotadora, passei pela frente de caixa, supervisionei uma central de relacionamento com 23 pessoas e terminei como analista de e-commerce. Por isso, quando crio um vídeo, penso como quem compra e como quem vende: qual é a dúvida que está travando essa compra?</p>
+        <p>Hoje sou criadora de conteúdo: faço UGC, UGC Tech, Clips para página de produto e conteúdo para TikTok Shop, onde já gerei mais de R$ 150 mil em vendas para marcas. Em tecnologia, meu caminho é direto: testo a ferramenta e mostro o resultado.</p>
+        <p>Sou formada em Administração, tenho MBA em Gestão Empresarial e Inteligência Competitiva e especialização em marketing digital e e-commerce.</p>
+        <p>E sigo estudando: faço curso de coreano. Para apps de idiomas, posso mostrar a experiência de quem está aprendendo de verdade, com as dúvidas e os avanços do caminho.</p>
+        <p>Fora do trabalho, sou dorameira, ARMY, artesã e prova viva de que dá para começar coisa nova depois dos 40.</p>
+        <p>Meu jeito é simples: COMPRO, TESTO e INDICO. Só indico o que faz sentido de verdade.</p>
+        <p class="sobre-frases chamada-juntos">Vamos criar <span class="juntos">juntos?<img src="fotos/cereja-laco.svg" alt=""></span></p>
         <ul class="tags-pessoais" aria-label="Um pouco de mim">
-          <li>Artesã</li><li>Army</li><li>Dorameira</li><li>Tentando ser fitness</li>
+          <li>Artesã</li><li>Army</li><li>Dorameira</li><li>Tentando ser fitness</li><li>Estudante de coreano</li><li>Vibe cherry core</li>
         </ul>
         <ul class="promessas">
           <li>
