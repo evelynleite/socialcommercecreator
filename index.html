@@ -347,6 +347,12 @@
     max-width: 520px;
     margin-bottom: 30px;
   }
+  /* Lema em destaque, frase de apoio e nichos em etiquetas */
+  .hero-lema { font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.15; color: var(--texto); margin: 6px auto 14px; text-wrap: balance; }
+  .hero-grid .hero-tagline { color: var(--texto); margin-bottom: 22px; text-wrap: balance; }
+  .hero-nichos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 0 auto 30px; max-width: 860px; }
+  .hero-nichos li { background: var(--rosa-claro); color: var(--texto); border-radius: 999px; padding: 8px 16px; font-size: 0.95rem; font-weight: 500; }
+
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1132,7 +1138,11 @@
       <div class="hero-texto">
         <span class="hero-eyebrow">Portfólio UGC</span>
         <h1 class="visually-hidden">Evelyn Leite</h1>
-        <p class="hero-tagline">Eu compro, testo e indico. Crio conteúdo autêntico sobre saúde, autocuidado e estilo de vida para mulheres 30+ e 40+, para marcas que querem se conectar de verdade com as pessoas.</p>
+        <p class="hero-lema">Eu compro, testo e indico.</p>
+        <p class="hero-tagline">Conteúdo com olhar de quem passou 25 anos no varejo: mostra o produto na vida real e responde as dúvidas antes da compra.</p>
+        <ul class="hero-nichos" aria-label="Nichos">
+          <li>Beleza e autocuidado</li><li>Saúde e bem-estar</li><li>Moda</li><li>Tech e apps</li><li>Papelaria e artesanato</li><li>TikTok Shop</li>
+        </ul>
         <div class="hero-actions">
           <a href="#contato" class="btn btn-primary">Falar comigo</a>
           <a href="#trabalhos" class="btn btn-outline">Ver os trabalhos</a>
